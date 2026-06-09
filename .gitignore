@@ -1,0 +1,48 @@
+# Compiled class files
+*.class
+
+# Logs
+*.log
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# Maven
+/target/
+dependency-reduced-pom.xml
+release.properties
+
+# IDEA
+*.iml
+*.ipr
+*.iws
+/.idea/
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# VS Code
+.vscode/
+
+# NetBeans
+nbproject/private/
+nbbuild/
+nbdist/
+dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temp files
+*~
+*.swp
+*.swo
+
+# JMH generated resources (covered by /target/ but keep explicit entries)
+/target/classes/META-INF/BenchmarkList
+/target/classes/META-INF/CompilerHints
