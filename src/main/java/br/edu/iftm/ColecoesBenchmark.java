@@ -1,10 +1,23 @@
 package br.edu.iftm;
 
-import org.openjdk.jmh.annotations.*;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+
+import org.openjdk.jmh.annotations.Benchmark;
+import org.openjdk.jmh.annotations.BenchmarkMode;
+import org.openjdk.jmh.annotations.Fork;
+import org.openjdk.jmh.annotations.Level;
+import org.openjdk.jmh.annotations.Measurement;
+import org.openjdk.jmh.annotations.Mode;
+import org.openjdk.jmh.annotations.OutputTimeUnit;
+import org.openjdk.jmh.annotations.Param;
+import org.openjdk.jmh.annotations.Scope;
+import org.openjdk.jmh.annotations.Setup;
+import org.openjdk.jmh.annotations.State;
+import org.openjdk.jmh.annotations.TearDown;
+import org.openjdk.jmh.annotations.Warmup;
 
 @BenchmarkMode(Mode.AverageTime)
 @OutputTimeUnit(TimeUnit.NANOSECONDS)
@@ -31,6 +44,17 @@ public class ColecoesBenchmark {
                 linkedList.add(i);
             }
         }
+
+        @TearDown(Level.Invocation)
+        public void tearDown() {
+            // Restaura as listas ao estado inicial após cada invocação do benchmark
+            arrayList.clear();
+            linkedList.clear();
+            for (int i = 0; i < tamanho; i++) {
+                arrayList.add(i);
+                linkedList.add(i);
+            }
+        }
     }
 
     // Estado separado para iteração completa — fixo em 100K
@@ -46,6 +70,17 @@ public class ColecoesBenchmark {
         public void setup() {
             arrayList = new ArrayList<>();
             linkedList = new LinkedList<>();
+            for (int i = 0; i < tamanho; i++) {
+                arrayList.add(i);
+                linkedList.add(i);
+            }
+        }
+
+        @TearDown(Level.Invocation)
+        public void tearDown() {
+            // Restaura as listas ao estado inicial após cada invocação do benchmark
+            arrayList.clear();
+            linkedList.clear();
             for (int i = 0; i < tamanho; i++) {
                 arrayList.add(i);
                 linkedList.add(i);
